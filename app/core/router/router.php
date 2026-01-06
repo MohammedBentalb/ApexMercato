@@ -32,16 +32,16 @@ class Router {
     }
 
     public function dispatch(){
-        $url = trim($_SERVER['REQUEST_URI'], "/");
-        $requestMethod = $_SERVER['REQUEST_METHOD'];
+        $uri = $_SERVER['REQUEST_URI'] ;
+        $url = trim(parse_url($uri, PHP_URL_PATH), "/");
+        // $requestMethod = $_SERVER['REQUEST_METHOD'];
         $params = [];
         foreach($this->routes as $route){
             if($route["routePath"] === "/" && $url === "") $url = "/";
             $pathregex = "#^" . str_replace("{id}", "(\d+)", $route["routePath"]) . "$#";
             if(preg_match($pathregex, $url, $params)){
                 array_shift($params);
-                $arg = isset($params[0]) ? (int) $params[0] : null;
-                $RouteResolver = $this->routeResolver->resolveRoute($route, $arg);
+                $this->routeResolver->resolveRoute($route, $params);
             }
         }
     }

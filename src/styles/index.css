@@ -1,0 +1,98 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+:root {
+    --clr-primary: #273C3D;
+    --clr-accent: #F5F5F3;
+    --clr-accent-lime: #E1FB6A;
+    --clr-accent-blue: #34CCCC;
+    --clr-black: #010101;
+}
+
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul{
+    list-style: none;
+}
+
+
+.max-content{
+    margin: auto;
+    width: 100%;
+    max-width: 1400px;
+}
+
+.section{
+    padding: 4rem;
+    min-height: 100vh;
+}
+
+.flex-column{
+    display: flex;
+    flex-direction: column;
+}
+
+.flex-row{
+    display: flex;
+    flex-direction: row;
+}
+
+.align-center{
+    align-items: center;
+}
+
+.align-start{
+    align-items: start;
+}
+
+.justify-center{
+    justify-content: center;
+}
+
+.justify-start{
+    justify-content: start;
+}
+
+.justify-between{
+    justify-content: space-between;
+}
+
+.justify-around {
+    justify-content: space-around;
+}
+
+.section-title{
+    font-size: 1.5rem;
+}
+
+.section-sub-text{
+    font-weight: 500;
+    color: gray;
+    font-size: .9rem;
+}
+
+.gap-1{
+    gap: 1rem;
+}
+
+
+
+
+
+@media screen and (max-width: 658px) {
+    .section{
+        padding-inline: 2rem;
+    }
+    .section{
+        padding-inline: 1.5rem;
+    }
+}

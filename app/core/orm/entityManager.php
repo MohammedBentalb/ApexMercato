@@ -10,11 +10,16 @@ class EntityManager {
     public function __construct(private IDB $database) {
         $this->conn = $this->database->getConnection();
     }
-    
-    public function findOne(int $id){
-        $stm = $this->conn->prepare("Select * from users where id = :id ");
-        $stm->execute(["id" => $id]);
-        $res = $stm->fetch();
-        return $res ? $res : null;
+
+    public function select(string $query, array $params) : array | null{
+        $stm = $this->conn->prepare($query);
+        $stm->execute($params);
+        $res = $stm->fetchAll();
+        return $res;
+    }
+
+    public function execute(string $query, array $params) : bool{
+        $stm = $this->conn->prepare($query);
+        return $stm->execute($params);   
     }
 }

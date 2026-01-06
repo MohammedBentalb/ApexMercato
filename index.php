@@ -7,9 +7,9 @@ use Core\Container\Container;
 use Core\kernel\Autoloading;
 use Core\Router\Router;
 
+session_start();
 $GLOBALS['config'] = $config;
 Autoloading::initialize();
-
 
 $router = Container::getInstance(Router::class);
 $router->CollectRoutes();

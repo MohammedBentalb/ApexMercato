@@ -8,7 +8,7 @@ use Core\Attributes\RouteController;
 
 #[RouteController]
 class TeamsController{
-    #[Route("contracts", "GET", true, "ADMIN")]
+    #[Route("contracts", ["GET"], true, "ADMIN")]
     public function index() {
         echo "hi teams";
     }

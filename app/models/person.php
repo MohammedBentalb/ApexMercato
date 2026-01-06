@@ -2,12 +2,52 @@
 
 namespace Models;
 
+use Attributes\OneToMany;
+use Core\Attributes\Preserve;
+use Core\Attributes\Required;
+use Core\Attributes\Table;
+
 class Person {
-    protected Contract $contract;
-    public function __construct(protected int $id, protected string $name, protected string $nationality, protected string $email) {
-        $this->id = $id;
-        $this->name = $name;
-        $this->nationality = $nationality;
-        $this->email = $email;
+    #[Preserve]
+    protected ?int $id = null;
+    #[Preserve]
+    #[Required]
+    protected string $nationality;
+    #[Preserve]
+    #[Required]
+    protected string $name;
+    #[Preserve]
+    #[Required]
+    protected string $email;
+
+    public function setId(int $value){
+        $this->id = abs($value);
+    }
+
+    public function getId(){
+        return $this->id;
+    }
+    
+    public function setName(string $value){
+        $this->name= $value;
+    }
+
+    public function getName(){
+        return $this->name;
+    }
+    
+    public function setNationality(string $value){
+        $this->nationality= $value;
+    }
+
+    public function getNationality(){
+        return $this->nationality;
+    }
+    public function setEmail(string $value){
+        $this->email= $value;
+    }
+
+    public function getEmail(){
+        return $this->email;
     }
 }
