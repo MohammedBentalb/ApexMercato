@@ -5,11 +5,12 @@ namespace Controllers\teams;
 
 use Core\Attributes\Route;
 use Core\Attributes\RouteController;
+use Core\Render\View;
 
 #[RouteController]
 class TeamsController{
-    #[Route("contracts", ["GET"], true, "ADMIN")]
+    #[Route("teams", ["GET"])]
     public function index() {
-        echo "hi teams";
+        View::render("main/teams.php");
     }
 }

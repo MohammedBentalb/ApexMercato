@@ -13,6 +13,8 @@
     margin: 0;
     box-sizing: border-box;
     font-family: "Poppins", sans-serif;
+    overflow: clip;
+    overflow-y: visible;
 }
 
 a {
@@ -24,6 +26,9 @@ ul{
     list-style: none;
 }
 
+body{
+    background-color: whitesmoke;
+}
 
 .max-content{
     margin: auto;
@@ -70,6 +75,7 @@ ul{
     justify-content: space-around;
 }
 
+
 .section-title{
     font-size: 1.5rem;
 }
@@ -84,7 +90,17 @@ ul{
     gap: 1rem;
 }
 
+.color-transition{
+    transition: color .2s linear;
+}
 
+.border-transition{
+    transition: border .2s linear;
+}
+
+.background-transition{
+    transition: background .2s linear;
+}
 
 
 
@@ -95,4 +111,20 @@ ul{
     .section{
         padding-inline: 1.5rem;
     }
+}
+
+
+footer{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-block: 2rem;
+    padding-bottom: 1rem;
+}
+footer p{
+    font-weight: 500;
+    text-align: center;
+}
+footer p span{
+    color: var(--clr-accent-blue);
 }

@@ -23,13 +23,13 @@
                     <input type="email" name="user-email" id="user-email" placeholder="jhondoee@gmail.com">
                 </div>
             </div>
-            <p class="danger-zone danger-text" data-error="email"></p>
+            <p class="danger-text" data-error="email"></p>
             <div class="input-field">
                 <div class="group-input" data-error="password"> 
                     <label for="user-password">Password</label>
                     <input type="password" name="user-password" id="user-password" placeholder="*****">
                 </div>
-                <p class="danger-zone danger-text" data-error="password"></p>
+                <p class="danger-text" data-error="password"></p>
             </div>
             <?php if(isset($error)){ ?>
             <div class="error-field flex-row justify-center danger-zone">
