@@ -140,11 +140,13 @@ thead th {
     font-size: 0.9rem;
     text-transform: uppercase;
     letter-spacing: 0.5px;
+    white-space: nowrap;
 }
 
 tbody tr {
     border-bottom: 1px solid #f0f0f0;
     transition: all 0.2s ease;
+    white-space: nowrap;
 }
 
 tbody tr:hover {
@@ -157,32 +159,32 @@ tbody td {
     font-size: 0.9rem;
 }
 
-.player-info {
+.roster-info {
     display: flex;
     align-items: center;
     gap: 1rem;
 }
 
-.player-avatar {
+.roster-avatar {
     width: 45px;
     height: 45px;
-    border-radius: 50%;
     object-fit: cover;
     border: 2px solid var(--clr-accent);
+    border-radius: 50%;
 }
 
-.player-details {
+.roster-details {
     display: flex;
     flex-direction: column;
 }
 
-.player-name {
+.roster-name {
     font-weight: 600;
     color: var(--clr-primary);
     margin-bottom: 0.25rem;
 }
 
-.player-id {
+.roster-id {
     font-size: 0.8rem;
     color: #999;
 }
@@ -212,6 +214,7 @@ tbody td {
     border-radius: 6px;
     font-size: 0.8rem;
     font-weight: 600;
+    white-space: nowrap;
 }
 
 .action-buttons {

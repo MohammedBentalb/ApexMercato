@@ -14,20 +14,22 @@ function validate(input) {
     }
     return "";
   }
-  if (input.type === "password" && !input.value.trim()) return "password is required";
+  if (input.type === "password" && !input.value.trim())
+    return "password is required";
   if (!input.value.trim()) return "field is required";
-  return ""
+  return "";
 }
 
 function showError(input, $msg) {
   if (!input) throw new Error("input should be provided");
+  const parts = input.id.split("-");
+  parts.shift();
+  const selector = parts.join("-");
 
-  const errorField = document.querySelector(
-    `p[data-error="${input.id.split("-").pop()}"]`
-  );
-  const feildGoup = document.querySelector(
-    `.group-input[data-error="${input.id.split("-").pop()}"]`
-  );
+  const errorField = document.querySelector(`p[data-error="${selector}"]`)
+
+  const feildGoup = document.querySelector(`.group-input[data-error="${selector}"]`) ?? document.querySelector(`.target-box[data-error="${selector}"]`);
   errorField.textContent = $msg;
   feildGoup && feildGoup.classList.toggle("danger-box", $msg !== "");
+  console.log(feildGoup)
 }

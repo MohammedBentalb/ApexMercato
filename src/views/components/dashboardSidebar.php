@@ -11,8 +11,13 @@
                 </a>
             </li>
             <li class="nav-item">
-                <a href="/dashboard/roster" class="nav-link">
-                    <span>Roster</span>
+                <a href="/dashboard/players" class="nav-link">
+                    <span>players</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="/dashboard/coaches" class="nav-link">
+                    <span>coaches</span>
                 </a>
             </li>
             <li class="nav-item">

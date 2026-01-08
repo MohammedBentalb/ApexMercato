@@ -27,6 +27,9 @@ class BaseRepository {
 
     public function findAll() {       
         $aliasesEntity = $this->aliasExtractor->extract(static::$entityClass, static::$table);
+        // echo "<pre>";
+        // var_dump("SELECT ". implode(",", $aliasesEntity->selectAliases) . " FROM $aliasesEntity->baseTable $aliasesEntity->baseAlias " . implode(" ", $aliasesEntity->joins) ." ORDER BY " . $aliasesEntity->baseAlias. ".created_at");
+        // echo "</pre>";
         $res = $this->manager->select("SELECT ". implode(",", $aliasesEntity->selectAliases) . " FROM $aliasesEntity->baseTable $aliasesEntity->baseAlias " . implode(" ", $aliasesEntity->joins) ." ORDER BY " . $aliasesEntity->baseAlias. ".created_at", []);
         return $res ? $this->filler->fillEntity(static::$entityClass, $res) : null;
     }

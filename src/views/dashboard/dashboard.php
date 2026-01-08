@@ -8,10 +8,7 @@
     <title>Admin Dashboard</title>
 </head>
 <body>
-    <!-- Sidebar -->
-
     <?php require_once "./src/views/components/dashboardSidebar.php" ?>
-
     <main class="main-content">
         <header class="header">
             <div>
@@ -27,7 +24,6 @@
             </div>
         </header>
 
-        <!-- Stats Cards -->
         <div class="stats-grid">
             <div class="stat-card">
                 <div class="stat-header">
@@ -77,7 +73,7 @@
                 </div>
                 <h3 class="operation-title">Roster Management</h3>
                 <p class="operation-description">Create and modify players and coaches. Manage Person objects with full inheritance support.</p>
-                <button class="operation-btn">Manage Roster</button>
+                <a href="/dashboard/roster" class="operation-btn">Manage Roster</a>
             </div>
 
             <div class="operation-card">
@@ -86,7 +82,7 @@
                 </div>
                 <h3 class="operation-title">Team Management</h3>
                 <p class="operation-description">Configure team budgets and assign managers. Access encapsulated methods for fund management.</p>
-                <button class="operation-btn">Manage Teams</button>
+                <a href="/dashboard/teams" class="operation-btn">Manage Teams</a>
             </div>
 
             <div class="operation-card">
@@ -95,7 +91,7 @@
                 </div>
                 <h3 class="operation-title">Contract Control</h3>
                 <p class="operation-description">Generate and manage contracts with readonly properties ensuring legal integrity and data consistency.</p>
-                <button class="operation-btn">Manage Contracts</button>
+                <a href="/dashboard/contracts" class="operation-btn">Manage Contracts</a>
             </div>
 
             <div class="operation-card">
@@ -104,16 +100,7 @@
                 </div>
                 <h3 class="operation-title">Transaction Execution</h3>
                 <p class="operation-description">Execute transfers using FinancialEngine with PDO transactions for guaranteed data integrity.</p>
-                <button class="operation-btn">Execute Transactions</button>
-            </div>
-
-            <div class="operation-card">
-                <div class="operation-header">
-                    <div class="operation-icon">⚙️</div>
-                </div>
-                <h3 class="operation-title">System Control</h3>
-                <p class="operation-description">Modify system state and access advanced architecture tools reserved for administrators.</p>
-                <button class="operation-btn">System Settings</button>
+                <a href="/dashboard/transactions" class="operation-btn">Execute Transactions</a>
             </div>
         </div>
     </main>

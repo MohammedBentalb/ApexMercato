@@ -14,17 +14,20 @@ use Repositories\UserRepository;
 
 #[RouteController]
 class AuthentificationController {
-    public function __construct(private AuthValidation $validateAuth ,private UserRepository $userRepository, private SessionService $session) {}
+    public function __construct(private AuthValidation $validateAuth ,private UserRepository $userRepository, private SessionService $session, private View $view) {}
 
     #[Route("auth/login", ["GET", "POST"])]
     public function login(Request $request, Response $response) {
-        if($this->session->getUserId()) $response->header("/");
+        if($this->session->getUserId()) {
+            $response->header("/");
+            exit();
+        }
         
         if($request->getRequestType() === "GET"){
             $vars = [];
             $error = $this->session->getMessage("error");
             $error && $vars["error"] = $error;
-            View::render("auth/login.php", $vars);
+            $this->view->render("auth/login.php", $vars);
         }
         
         if($request->getRequestType() === "POST"){   
@@ -51,7 +54,7 @@ class AuthentificationController {
             $vars = [];
             $error = $this->session->getMessage("error");
             $error && $vars["error"] = $error;
-            View::render("auth/register.php", $vars);
+            $this->view->render("auth/register.php", $vars);
         }
 
         if($request->getRequestType() === "POST"){   
@@ -79,7 +82,7 @@ class AuthentificationController {
             $user = $this->userRepository->findByEmail($email);
             $user = reset($user);
             $this->session->setUserId($user->getId());
-
+            $response->header("/");
         }
     }
 

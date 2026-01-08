@@ -2,12 +2,13 @@
 
 namespace Core\Router;
 use Core\Attributes\Route;
+use Core\Http\Request;
 use Core\Resolvers\RouteResolver;
 use Exception;
 use ReflectionClass;
 
 class Router {
-    public function __construct(private RouteResolver $routeResolver) {}
+    public function __construct(private RouteResolver $routeResolver, private Request $request) {}
     private array $routes = [];
 
     public function CollectRoutes(){
@@ -21,20 +22,17 @@ class Router {
                 if($method->isConstructor()) continue;
                 $routeAttribute = $method->getAttributes(Route::class)[0] ?? null;
                 if(!$routeAttribute) throw new Exception("{$method->getName()} is not an actual class");
-                $requestMethod = $routeAttribute->newInstance()->method;
+                $requestMethod =  $routeAttribute->newInstance()->method;
                 $routePath = $routeAttribute->newInstance()->path;
                 $auth = $routeAttribute->newInstance()->auth;
                 $role = $routeAttribute->newInstance()->role;
-
                 $this->routes[] = ["method" => $method->getName(), "controller" => $className, "requestMethod" => $requestMethod, "routePath" => $routePath, "auth" => $auth, "role" => $role];
             }
         }
     }
 
     public function dispatch(){
-        $uri = $_SERVER['REQUEST_URI'] ;
-        $url = trim(parse_url($uri, PHP_URL_PATH), "/");
-        // $requestMethod = $_SERVER['REQUEST_METHOD'];
+        $url = $this->request->getClearPath() ;
         $params = [];
         foreach($this->routes as $route){
             if($route["routePath"] === "/" && $url === "") $url = "/";

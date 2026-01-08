@@ -6,10 +6,16 @@
         <li><a class="color-transition" href="coashes">coashes</a></li>
         <li><a class="color-transition" href="/teams">teams</a></li>
     </ul>
+    <?php if(!$authenticated){ ?>
     <div class="auth-links">
         <a class="login color-transition border-transition background-transition" href="/auth/login">sign in</a>
         <a class="register color-transition border-transition background-transition" href="/auth/register">sign up</a>
     </div>
+    <?php } else { ?>
+        <div class="nav-user-avatar">
+            <p>M</p>
+        </div>
+    <?php }?>
     <div class="burger">
         <div></div>
         <div></div>
@@ -27,8 +33,8 @@
         <li><a class="color-transition" href="coashes">coashes</a></li>
         <li><a class="color-transition" href="/teams">teams</a></li>
     </ul>
-    <div class="auth-links-mobile">
-        <a class="login color-transition border-transition background-transition" href="/auth/login">sign in</a>
-        <a class="register color-transition border-transition background-transition" href="/auth/register">sign up</a>
-    </div>
+         <div class="auth-links-mobile">
+            <a class="login color-transition border-transition background-transition" href="/auth/login">sign in</a>
+            <a class="register color-transition border-transition background-transition" href="/auth/register">sign up</a>
+        </div>
 </div>

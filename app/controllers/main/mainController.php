@@ -11,10 +11,10 @@ use Repositories\UserRepository;
 #[RouteController]
 class MainController {
 
-    public function __construct() {}
+    public function __construct(private View $view) {}
 
     #[Route("/", ["GET"])]
     public function index() {
-        View::render("main/index.php");
+        $this->view->render("main/index.php");
     }
 }

@@ -2,10 +2,9 @@
 
 namespace Models;
 
-use Attributes\OneToMany;
 use Core\Attributes\Preserve;
 use Core\Attributes\Required;
-use Core\Attributes\Table;
+use DateTime;
 
 class Person {
     #[Preserve]
@@ -19,6 +18,9 @@ class Person {
     #[Preserve]
     #[Required]
     protected string $email;
+   
+    protected string $createdAt;
+
 
     public function setId(int $value){
         $this->id = abs($value);
@@ -49,5 +51,13 @@ class Person {
 
     public function getEmail(){
         return $this->email;
+    }
+
+    public function setCreatedAt(string $value){
+        $this->email = $value;
+    }
+
+    public function getCreatedAt(){
+        return $this->createdAt;
     }
 }

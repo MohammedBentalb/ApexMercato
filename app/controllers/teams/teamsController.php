@@ -9,8 +9,11 @@ use Core\Render\View;
 
 #[RouteController]
 class TeamsController{
+
+    public function __construct(private View $view) {}
+
     #[Route("teams", ["GET"])]
     public function index() {
-        View::render("main/teams.php");
+        $this->view->render("main/teams.php");
     }
 }

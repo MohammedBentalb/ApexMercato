@@ -7,24 +7,22 @@ use Core\Attributes\RouteController;
 use Core\Http\Request;
 use Core\Render\View;
 use Models\Player;
-use Models\playerContract;
 use Repositories\PlayerRepository;
 
 #[RouteController]
 class PlayersController {
-    public function __construct(private Request $request, private PlayerRepository $playerRepository, private playerContract $PlayerContract) {}
+    public function __construct(private Request $request, private PlayerRepository $playerRepository, private View $view) {}
 
     #[Route("players", ["GET"])]
     public function index() {
         $players = $this->playerRepository->findAll();
-        View::render("/main/players.php");
+        $this->view->render("/main/players.php");
     }
     
 
     #[Route("players/create", ["GET"])]
     public function create() {
         if($this->request->getRequestType() === "GET"){
-            View::render("/dashboard/create_player.php");
         }
 
         if($this->request->getRequestType() === "POST"){

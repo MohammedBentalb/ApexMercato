@@ -3,7 +3,7 @@
 namespace Core\Validation;
 
 class KeysEntity{
-    public function __construct(private array $fields, private array $placeholders, private array $values) {}
+    public function __construct(private array $fields, private array $placeholders, private array $values, private ?string $tableName = null) {}
 
     public function getFields(){
         return implode(", ", $this->fields);
@@ -20,5 +20,9 @@ class KeysEntity{
 
     public function getValues(){
         return $this->values;
+    }
+    
+    public function getTableName(){
+        return $this->tableName;
     }
 }

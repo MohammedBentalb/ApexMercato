@@ -6,8 +6,8 @@ use Core\Attributes\Preserve;
 use Core\Attributes\Required;
 use Core\Attributes\Table;
 
-#[Table("player_contracts")]
-class playerContract {
+#[Table("contracts")]
+class Contract {
     #[Preserve]
     private ?int $id = null;
     #[Preserve]
@@ -73,5 +73,8 @@ class playerContract {
     public function getEndDate(){
         return $this->endDate;
     }
+
+
+    
 
 }

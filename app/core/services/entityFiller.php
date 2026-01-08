@@ -13,7 +13,6 @@ class EntityFiller {
     public function fillEntity(string $modelClass, array $data): array {
         if (!$data) throw new Exception("No data received to hydrate entity.");
         if (!$modelClass) throw new Exception("Model class not provided.");
-
         $items = [];
         $ref = new ReflectionClass($modelClass);
         $tableAttr = $ref->getAttributes(Table::class)[0]->newInstance();
@@ -27,10 +26,11 @@ class EntityFiller {
                 $nestedRef = new ReflectionClass($attr->tergetModel);
                 $tableAttr = $nestedRef->getAttributes(Table::class);
                 if(!$tableAttr) throw new Exception("{$nestedRef->getName()} needs table attribute");
-                $tableName = ($tableAttr[0]->newInstance())->tableName;
-                $relations[$tableName] = $attr->tergetModel;
+                $relationTableName = ($tableAttr[0]->newInstance())->tableName;
+                $relations[$relationTableName] = $attr->tergetModel;
             }
         }
+
         foreach ($data as $datum) {
             $itemKey = $datum[$tableName . '_id'] ?? null;
             if (!$itemKey) continue;

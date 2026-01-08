@@ -5,6 +5,7 @@ namespace Core\Validation;
 use Core\Attributes\DefaultValue;
 use Core\Attributes\Preserve;
 use Core\Attributes\Required;
+use Core\Attributes\Table;
 use Core\Services\Strings;
 use Exception;
 use ReflectionClass;
@@ -16,7 +17,9 @@ class EntityResolver {
         $placeHolders = [];
         $values = [];
         $ref = new ReflectionClass($entity);
-       
+        
+        $tableAttribute = $ref->getAttributes(Table::class)[0];
+        $tableAttribute && $tableName = ($tableAttribute->newInstance())->tableName;
         foreach($ref->getProperties() as $property){
             if(!$property->getAttributes(Preserve::class)){
                 continue;
@@ -38,8 +41,8 @@ class EntityResolver {
 
             $fields[] = $name; 
             $placeHolders[] = ":$name"; 
-            $values[$name] = $value; 
+            $values[$name] = $value !== "" ? $value : null; 
         }
-        return new KeysEntity($fields, $placeHolders, $values);
+        return new KeysEntity($fields, $placeHolders, $values, $tableName);
     }
 }

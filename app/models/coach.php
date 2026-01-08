@@ -2,17 +2,19 @@
 
 namespace Models;
 
-use Attributes\OneToMany;
+use Core\Attributes\OneToMany;
+use Core\Attributes\Table;
 
-class Coash extends Person{
-    #[OneToMany()]
-    private CoachContract $contract;
+#[Table("coaches")]
+class Coach extends Person{
+    
+    #[OneToMany("coach_id", Contract::class)]
+    private ?Contract $contract = null;
 
-    public function setContract(CoachContract $value){
+    public function setContracts(Contract $value){
         $this->contract = $value;
     }
-    
-    public function getContract(){
+    public function getContracts(){
         return $this->contract;
     }
 }

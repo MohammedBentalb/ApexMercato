@@ -54,9 +54,8 @@ class AliasExtractor {
         foreach($ref->getProperties() as $property){
             $name =  $property->getName();
              if(in_array($name, ["contract", "team"])) continue ;
-            
             $baseAliase = $table;
-            $aliases[] =  $baseAliase ."." . $this->strings->toSnakeCase($name) . " AS " . $table ."_" . $name;
+            $aliases[] =  $baseAliase ."." . $this->strings->toSnakeCase($name) . " AS " . $table ."_" . $this->strings->toSnakeCase($name);
         }
         return $aliases;
     }

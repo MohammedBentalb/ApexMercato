@@ -7,7 +7,6 @@ use Core\Attributes\Preserve;
 use Core\Attributes\Required;
 use Core\Attributes\Table;
 use Models\Person;
-use Models\playerContract;
 
 #[Table('players')]
 class Player extends Person{
@@ -20,8 +19,8 @@ class Player extends Person{
     #[Required]
     private int $marketValue;
     
-    #[OneToMany("player_id", playerContract::class)]
-    private playerContract $contract;
+    #[OneToMany("player_id", Contract::class)]
+    private ?Contract $contract = null;
 
     public function setPosition(string $value){
         return $this->position = $value;
@@ -31,11 +30,11 @@ class Player extends Person{
         return $this->position;
     }
 
-    public function setPlayerContracts(playerContract $value){
+    public function setContracts(Contract $value){
         $this->contract = $value;
     }
     
-    public function getPlayerContracts(playerContract $value){
+    public function getContracts(){
         return $this->contract;
     }
 
