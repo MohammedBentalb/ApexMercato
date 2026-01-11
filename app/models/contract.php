@@ -11,8 +11,9 @@ class Contract {
     #[Preserve]
     private ?int $id = null;
     #[Preserve]
-    #[Required]
-    private int $playerId;
+    private ?int $playerId = null;
+    #[Preserve]
+    private ?int $coachId = null;
     #[Preserve]
     #[Required]
     private int $teamId;
@@ -26,6 +27,9 @@ class Contract {
     #[Required]
     private ?string $endDate = null;
 
+    private ?string $roster  = null;
+    
+
     public function setId(int $value){
         $this->id = abs($value);
     }
@@ -34,12 +38,19 @@ class Contract {
         return $this->id;
     }
 
-    public function setPlayerId(int $value){
-        $this->playerId = abs((int) $value);
+    public function setPlayerId(int | null $value){
+        $this->playerId = $value;
     }
 
     public function getPlayerId(){
         return $this->playerId;
+    }
+    public function setCoachId(int | null $value){
+        $this->coachId = $value;
+    }
+
+    public function getCoachId(){
+        return $this->coachId;
     }
 
     public function setTeamId(int $value){
@@ -72,6 +83,14 @@ class Contract {
 
     public function getEndDate(){
         return $this->endDate;
+    }
+
+    public function setRoster(string $value){
+        $this->roster = $value;
+    }
+
+    public function getRoster(){
+        return $this->roster;
     }
 
 

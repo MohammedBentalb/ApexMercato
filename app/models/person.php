@@ -54,7 +54,7 @@ class Person {
     }
 
     public function setCreatedAt(string $value){
-        $this->email = $value;
+        $this->createdAt = $value;
     }
 
     public function getCreatedAt(){

@@ -157,6 +157,7 @@ tbody td {
     padding: 1rem;
     color: #333;
     font-size: 0.9rem;
+    text-transform: capitalize;
 }
 
 .roster-info {
@@ -171,6 +172,7 @@ tbody td {
     object-fit: cover;
     border: 2px solid var(--clr-accent);
     border-radius: 50%;
+    background: linear-gradient(135deg, var(--clr-accent-lime), var(--clr-accent-blue));
 }
 
 .roster-details {
@@ -182,6 +184,7 @@ tbody td {
     font-weight: 600;
     color: var(--clr-primary);
     margin-bottom: 0.25rem;
+    text-transform: capitalize;
 }
 
 .roster-id {
@@ -233,6 +236,9 @@ tbody td {
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
+}
+.btn-action img{
+    width: 16px;
 }
 
 .btn-view {

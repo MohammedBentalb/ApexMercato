@@ -6,6 +6,7 @@
     <link rel="stylesheet" href="/src/styles/index.css">
     <link rel="stylesheet" href="/src/styles/roster.css">
     <link rel="stylesheet" href="/src/styles/sidebar.css">
+    <link rel="stylesheet" href="/src/styles/modal.css">
     <title>Players Management</title>
 </head>
 <body>
@@ -16,12 +17,12 @@
         <header class="header">
             <div class="header-top">
                 <div>
-                    <h1>Players Management</h1>
-                    <p class="header-subtitle">Manage players - Person class hierarchy</p>
+                    <h1>Teams Management</h1>
+                    <p class="header-subtitle">Manage Teams - hierarchy</p>
                 </div>
-                <a href="/dashboard/roster/create" class="btn-primary">
+                <a href="/dashboard/teams/create" class="btn-primary">
                     <img src="/src/public/plus.png" alt="">
-                    Add New Member
+                    Add New Team
                 </a>
             </div>
 
@@ -45,43 +46,68 @@
                 <table>
                     <thead>
                         <tr>
-                            <th>Member</th>
-                            <th>Position</th>
-                            <th>Nationality</th>
-                            <th>Marcketvalue</th>
-                            <th>Contract End</th>
+                            <th>Name</th>
+                            <th>budget</th>
+                            <th>Manager</th>
                             <th>Actions</th>
                         </tr>
                     </thead>
                     <tbody>
-                    <!-- <?php foreach($players as $player){ ?>
-                        <tr>
+                  <?php foreach($teams as $team){ ?>
+                        <tr
+                            data-target="<?= $team->getId() ?>"
+                            data-team-name="<?= htmlspecialchars($team->getName()) ?>"
+                            data-team-budget="<?= htmlspecialchars($team->getBudget()) ?>"
+                            data-team-manager="<?= htmlspecialchars($team->getManager()) ?>"
+                        >
                             <td>
                                 <div class="roster-info">
-                                    <img src="/src/public/player.jpg" alt="Alex Morgan" class="roster-avatar">
+                                    <div class="roster-avatar"></div>
                                     <div class="roster-details">
-                                        <div class="roster-name"><?= $player->getName() ?></div>
-                                        <div class="roster-id">ID: #<?= $player->getId() ?></div>
+                                        <div class="roster-name"><?= $team->getName() ?></div>
+                                        <div class="roster-id">ID: #<?= $team->getId() ?></div>
                                     </div>
                                 </div>
                             </td>
-                            <td><span class="position-badge">Forward</span></td>
-                            <td><?= $player->getNationality() ?></td>
-                            <td><?= $player->getMarketValue() ?></td>
-                            <td><?= $player->getContracts() ? ($player->getContracts())->getEndDate() : "Endless"?></td>
+                            <td><?= $team->getBudget() ?></td>
+                            <td><?= $team->getManager() ?></td>
                             <td>
-                                <div class="action-buttons">
-                                    <button class="btn-action btn-view">👁️</button>
-                                    <button class="btn-action btn-edit">✏️</button>
-                                    <button class="btn-action btn-delete">🗑️</button>
+                            <div class="action-buttons">
+                                <a class="btn-action btn-view" onclick="openModal(<?= $team->getId() ?>)"><img src="/src/public/detail.png" alt=""></a>
+                                <a href="/dashboard/teams/edit/<?= $team->getId() ?>" class="btn-action btn-edit"><img src="/src/public/edit.png" alt=""></a>
+                                <a href="/dashboard/teams/delete/<?= $team->getId() ?>" class="btn-action btn-delete"><img src="/src/public/delete.png" alt=""></a>
                                 </div>
                             </td>
                         </tr>
-                    <?php } ?> -->
+                    <?php } ?>
                     </tbody>
                 </table>
             </div>
         </div>
     </main>
+    
+ <div class="modal-overlay" id="teamModal">
+        <div class="modal-container">
+            <div class="modal-header">
+                <button class="close-modal" onclick="closeModal()">×</button>
+                <div class="modal-player-avatar"></div>
+                <h2 class="modal-team-name" id="modalTeamName">Team Name</h2>
+            </div>
+
+            <div class="modal-body">
+                <div class="info-row">
+                    <span class="info-label">Budget</span>
+                    <span class="info-value" id="modalTeamBudget">-</span>
+                    
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Manager</span>
+                    <span class="info-value" id="modalTeamManager">-</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/src/js/teamModal.js" defer></script>
 </body>
 </html>

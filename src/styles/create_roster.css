@@ -69,7 +69,7 @@ body {
     margin-bottom: 2rem;
 }
 
- .input-coach-nationality{
+ .span-2{
     grid-column: span 2 ;
 } 
 
@@ -237,7 +237,9 @@ body {
         grid-template-columns: 1fr;
         gap: 1.5rem;
     }
-
+    .span-2{
+        grid-column: span 1;
+    }
     .section {
         padding: 2rem 1.5rem;
     }

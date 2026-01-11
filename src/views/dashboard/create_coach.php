@@ -13,33 +13,34 @@
             <div class="logo-image-container">
                 <img src="/src/public/letter-a.png" alt="">
             </div>
-            <h1 class="section-title">Add New coaches</h1>
-            <p class="section-sub-text">Fill in the details to register a new coaches</p>
+            <h1 class="section-title"><?= (isset($editMode) && $editMode) ? "Edit Coach" : "Add New coaches" ?></h1>
+            <p class="section-sub-text"><?= (isset($editMode) && $editMode) ? "Modify details to edit coaches" : "Fill in the details to register a new coaches" ?></p>
         </div>    
         
-        <form action="/dashboard/players/create" method="POST" class="member-form">
+        <form action="<?= (isset($editMode) && $editMode) ? "/dashboard/coaches/edit/{$coach->getId()}" : "/dashboard/coaches/create" ?>" method="POST" class="member-form">
             <div class="form-grid">
                 <div class="section-label">Personal Information</div>
                 <div class="input-field">
                     <label for="coach-name">Full Name</label>
-                    <input class="target-box" type="text" data-error="name" name="coach-name" id="coach-name" placeholder="John Doe">
+                    <input class="target-box" type="text" data-error="name" name="coach-name" id="coach-name" placeholder="John Doe" value="<?= (isset($editMode) && $editMode) ? $coach->getName() : "" ?>">
                     <p class="danger-text" data-error="name"></p>
                 </div>
 
                 <div class="input-field">
                     <label for="coach-email">Email Address</label>
-                    <input class="target-box" type="email" data-error="email" name="coach-email" id="coach-email" placeholder="johndoe@gmail.com">
+                    <input class="target-box" type="email" data-error="email" name="coach-email" id="coach-email" placeholder="johndoe@gmail.com" value="<?= (isset($editMode) && $editMode) ? $coach->getEmail() : "" ?>">
                     <p class="danger-text" data-error="email"></p>
                 </div>
 
-                <div class="input-field input-coach-nationality">
+                <div class="input-field span-2">
                     <label for="coach-nationality">Nationality</label>
-                    <input type="text" data-error="nationality" name="coach-nationality" id="coach-nationality" placeholder="United States" class="target-box">
+                    <input type="text" data-error="nationality" name="coach-nationality" id="coach-nationality" placeholder="United States" class="target-box" value="<?= (isset($editMode) && $editMode) ? $coach->getNationality() : "" ?>">
                     <p class="danger-text" data-error="nationality"></p>
                 </div>
 
+                <?php
+                if(!isset($editMode)){ ?>
                 <div class="divider"></div>
-
                 <div class="section-label">
                     <div></div>
                     <p> Team & Financial Details</div></p>
@@ -56,12 +57,8 @@
                     </select>
                     <p class="danger-text" data-error="team-id"></p>
                 </div>
-                <div class="input-field">
-                    <label for="coach-market-value">Market Value ($)</label>
-                    <input class="target-box" type="number" data-error="market-value" name="coach-market-value" id="coach-market-value" placeholder="5,000,000" step="0.01">
-                    <p class="danger-text" data-error="market-value"></p>
-                </div>
-                <div class="input-field" >
+
+                <div class="input-field span-2">
                     <label for="coach-salary">Annual Salary ($)</label>
                     <input class="target-box" type="number" data-error="salary" name="coach-salary" id="coach-salary" placeholder="100,000" step="0.01">
                     <p class="danger-text" data-error="salary"></p>
@@ -81,13 +78,14 @@
                     <p class="danger-text" data-error="end-date"></p>
                 </div>
             </div>
-            <?php if(isset($error)){ ?>
-            <div class="error-field"><p><?= $error ?></p></div>
             <?php } ?>
-            <div class="form-button-submit">
-                <button type="submit" class="button btn-primary">Add coach</button>
+            <?php if(isset($error)){ ?>
+            <div class="error-field spaan-2"><p><?= $error ?></p></div>
+            <?php } ?>
+            <div class="form-button-submit span-2">
+                <button type="submit" class="button btn-primary"><?= (isset($editMode) && $editMode) ? "Edit Coach" : "Add coach" ?></button>
             </div>
-            <p class="switch-auth"><a href="/coachs">← Back to coachs List</a></p>
+            <p class="switch-auth span-2"><a href="/dashboard/coaches">← Back to coachs List</a></p>
         </form>
     </section>
     <script src="/src/js/forms/create_coach.js" defer type="module"></script>

@@ -1,4 +1,4 @@
-<?php
+ <?php
 
 require_once "./app/core/kernel/autoloading.php";
 require_once "./app/core/config/config.php";

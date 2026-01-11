@@ -5,7 +5,7 @@ namespace Repositories;
 use Core\ORM\EntityManager;
 use Core\Services\aliasExtractor;
 use Core\Services\EntityFiller;
-use Core\Validation\EntityResolver;
+use Core\Validation\EntityResolver;  
 
 class BaseRepository {
     public function __construct(protected EntityManager $manager, protected EntityResolver $resolver, protected EntityFiller $filler, protected AliasExtractor $aliasExtractor) {}
@@ -20,25 +20,25 @@ class BaseRepository {
     } 
 
     public function update($entity): bool{
-        $data = $this->resolver->resolve($entity); 
-        $res = $this->manager->execute("UPDATE " . static::$table . " SET ". $data->getPlaceholders(true) ." where id = :id", $data->getValues());
+        $data = $this->resolver->resolve($entity);
+        $res = $this->manager->execute("UPDATE " . static::$table . " SET ". implode(" ,", $data->getPlaceholders(true)) ." where id = :id", $data->getValues());
         return $res;
     }
 
     public function findAll() {       
         $aliasesEntity = $this->aliasExtractor->extract(static::$entityClass, static::$table);
-        // echo "<pre>";
-        // var_dump("SELECT ". implode(",", $aliasesEntity->selectAliases) . " FROM $aliasesEntity->baseTable $aliasesEntity->baseAlias " . implode(" ", $aliasesEntity->joins) ." ORDER BY " . $aliasesEntity->baseAlias. ".created_at");
-        // echo "</pre>";
         $res = $this->manager->select("SELECT ". implode(",", $aliasesEntity->selectAliases) . " FROM $aliasesEntity->baseTable $aliasesEntity->baseAlias " . implode(" ", $aliasesEntity->joins) ." ORDER BY " . $aliasesEntity->baseAlias. ".created_at", []);
         return $res ? $this->filler->fillEntity(static::$entityClass, $res) : null;
     }
 
-    // public function findByPage(Pagenable page) {       
-    //     $aliasesEntity = $this->aliasExtractor->extract(static::$entityClass, static::$table);
-    //     $res = $this->manager->select("SELECT ". implode(",", $aliasesEntity->selectAliases) . " FROM $aliasesEntity->baseTable $aliasesEntity->baseAlias " . implode(" ", $aliasesEntity->joins) ." ORDER BY " . $aliasesEntity->baseAlias. ".created_at", []);
-    //     return $res ? $this->filler->fillEntity(static::$entityClass, $res) : null;
-    // }
+    public function filtterBayName(string $serach, string $filter, string $entityClass, string $table){
+        $aliasesEntity = $this->aliasExtractor->extract($entityClass, $table);
+        $options = [];
+        $options["search"] = $serach;
+        $options["filter"] = $filter;
+        $res = $this->manager->select("SELECT ". implode(",", $aliasesEntity->selectAliases) . " FROM $aliasesEntity->baseTable $aliasesEntity->baseAlias " . implode(" ", $aliasesEntity->joins) . " WHERE " . $aliasesEntity->baseAlias . ".name ILIKE :search AND " . $aliasesEntity->baseAlias . ".nationality ILIKE :filter ORDER BY " . $aliasesEntity->baseAlias. ".created_at", $options);
+        return $res ? $this->filler->fillEntity($entityClass, $res) : null;
+    }
 
     public function findById(int $id){
         $aliasesEntity = $this->aliasExtractor->extract(static::$entityClass, static::$table);

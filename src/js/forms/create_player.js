@@ -22,10 +22,10 @@ form.addEventListener("submit", function (e) {
   validateAndShowError(nameInput, state);
   validateAndShowError(nationalityInput, state);
   validateAndShowError(positionInput, state);
-  validateAndShowError(teamInput, state);
-  validateAndShowError(marketInput, state);
-  validateAndShowError(salaryInput, state);
-  validateAndShowError(startDateInput, state);
+  if(teamInput) validateAndShowError(teamInput, state);
+  if (marketInput) validateAndShowError(marketInput, state);
+  if (salaryInput) validateAndShowError(salaryInput, state);
+  if (startDateInput) validateAndShowError(startDateInput, state);
   
   if (state.errors.length === 0) {
     this.submit();
