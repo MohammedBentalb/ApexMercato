@@ -11,8 +11,7 @@
 </head>
 <body>
 
-    <?php
-     require_once "./src/views/components/dashboardSidebar.php";    ?>
+    <?php require_once "./src/views/components/dashboardSidebar.php" ?>
     <main class="main-content">
         <header class="header">
             <div class="header-top">
@@ -29,21 +28,17 @@
             <div class="controls-bar">
                 <div class="search-box">
                     <img class="search-img" src="/src/public/search.png" alt="">
-                    <input type="text" placeholder="Search by name, ID, or nationality...">
+                    <input data-input='search' type="text" placeholder="Search by name, ID, or nationality...">
                 </div>
-                <select class="filter-select">
-                    <option>All Nationalities</option>
-                    <option>USA</option>
-                    <option>UK</option>
-                    <option>Spain</option>
-                    <option>Brazil</option>
+                <select class="filter-select" data-input='filter'>
+                    <option value="">All Nationalities</option>
                 </select>
             </div>
         </header>
 
         <div class="table-container">
             <div class="table-wrapper">
-                <table>
+                <table data-need="team">
                     <thead>
                         <tr>
                             <th>Name</th>
@@ -52,7 +47,7 @@
                             <th>Actions</th>
                         </tr>
                     </thead>
-                    <tbody>
+                    <tbody data-table='tr-insert'>
                   <?php foreach($teams as $team){ ?>
                         <tr
                             data-target="<?= $team->getId() ?>"
@@ -109,5 +104,6 @@
     </div>
 
     <script src="/src/js/teamModal.js" defer></script>
+    <script src="/src/js/rosterApiCaller.js" defer></script>
 </body>
 </html>

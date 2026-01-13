@@ -73,7 +73,7 @@
                 </div>
                 <h3 class="operation-title">Roster Management</h3>
                 <p class="operation-description">Create and modify players and coaches. Manage Person objects with full inheritance support.</p>
-                <a href="/dashboard/roster" class="operation-btn">Manage Roster</a>
+                <a href="/dashboard/players" class="operation-btn">Manage Roster</a>
             </div>
 
             <div class="operation-card">
@@ -98,9 +98,9 @@
                 <div class="operation-header">
                     <div class="operation-icon">💰</div>
                 </div>
-                <h3 class="operation-title">Transaction Execution</h3>
-                <p class="operation-description">Execute transfers using FinancialEngine with PDO transactions for guaranteed data integrity.</p>
-                <a href="/dashboard/transactions" class="operation-btn">Execute Transactions</a>
+                <h3 class="operation-title">transfers Execution</h3>
+                <p class="operation-description">Execute transfers using FinancialEngine with PDO transferss for guaranteed data integrity.</p>
+                <a href="/dashboard/transfers" class="operation-btn">Execute transferss</a>
             </div>
         </div>
     </main>

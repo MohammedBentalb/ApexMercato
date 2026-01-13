@@ -22,11 +22,11 @@ class Router {
                 if($method->isConstructor()) continue;
                 $routeAttribute = $method->getAttributes(Route::class)[0] ?? null;
                 if(!$routeAttribute) throw new Exception("{$method->getName()} is not an actual class");
-                $requestMethod =  $routeAttribute->newInstance()->method;
+                $requestMethods =  $routeAttribute->newInstance()->method;
                 $routePath = $routeAttribute->newInstance()->path;
                 $auth = $routeAttribute->newInstance()->auth;
                 $role = $routeAttribute->newInstance()->role;
-                $this->routes[] = ["method" => $method->getName(), "controller" => $className, "requestMethod" => $requestMethod, "routePath" => $routePath, "auth" => $auth, "role" => $role];
+                $this->routes[] = ["method" => $method->getName(), "controller" => $className, "requestMethods" => $requestMethods, "routePath" => $routePath, "auth" => $auth, "role" => $role];
             }
         }
     }

@@ -31,12 +31,21 @@ class BaseRepository {
         return $res ? $this->filler->fillEntity(static::$entityClass, $res) : null;
     }
 
-    public function filtterBayName(string $serach, string $filter, string $entityClass, string $table){
-        $aliasesEntity = $this->aliasExtractor->extract($entityClass, $table);
+    public function filtterBayName( string $search, string $filter, string $entityClass,string $table) {
+        $aliases = $this->aliasExtractor->extract($entityClass, $table);
+        $conditions = [];
         $options = [];
-        $options["search"] = $serach;
-        $options["filter"] = $filter;
-        $res = $this->manager->select("SELECT ". implode(",", $aliasesEntity->selectAliases) . " FROM $aliasesEntity->baseTable $aliasesEntity->baseAlias " . implode(" ", $aliasesEntity->joins) . " WHERE " . $aliasesEntity->baseAlias . ".name ILIKE :search AND " . $aliasesEntity->baseAlias . ".nationality ILIKE :filter ORDER BY " . $aliasesEntity->baseAlias. ".created_at", $options);
+        if ($search !== "%%") {
+            $conditions[] = $aliases->baseAlias . ".name ILIKE :search";
+            $options["search"] = $search;
+        }
+        if ($filter !== "%%") {
+            $conditions[] = $aliases->baseAlias . ".nationality ILIKE :filter";
+            $options["filter"] = $filter;
+        }
+        $where = $conditions ? " WHERE " . implode(" AND ", $conditions) : "";
+        $sql = "SELECT " . implode(", ", $aliases->selectAliases) . " FROM {$aliases->baseTable} {$aliases->baseAlias} " . implode(" ", $aliases->joins) . $where . " ORDER BY {$aliases->baseAlias}.created_at";
+        $res = $this->manager->select($sql, $options);
         return $res ? $this->filler->fillEntity($entityClass, $res) : null;
     }
 

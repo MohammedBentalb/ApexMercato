@@ -19,16 +19,17 @@ class TeamsController{
 
     #[Route("teams", ["GET"])]
     public function index() {
-        $this->view->render("main/teams.php");
+        $teams = array_values($this->teamRepository->findAll() ?? []);
+        $this->view->render("main/teams.php", ["teams" => $teams]);
     }
 
-    #[Route("dashboard/teams", ["GET"], true, "ADMIN")]
+    #[Route("dashboard/teams", ["GET"], true, ["ADMIN", "JOURNALIST"])]
     public function showTeams() {
         $teams = array_values($this->teamRepository->findAll());
         $this->view->render("dashboard/teams.php", ["teams" => $teams]);
     }
 
-    #[Route("dashboard/teams/create", ["GET"], true, "ADMIN")]
+    #[Route("dashboard/teams/create", ["GET", "POST"], true, ["ADMIN"])]
     public function createTeam(Request $request, Response $response){
         if($request->getRequestType() === "POST"){
             $teamName = trim($request->getParam("team-name"));
@@ -80,9 +81,8 @@ class TeamsController{
         }
 
     }
- 
     
-    #[Route("dashboard/teams/delete/{id}", ["GET", "POST"], true, "ADMIN")]
+    #[Route("dashboard/teams/delete/{id}", ["GET", "POST"], true, ["ADMIN"])]
     public function deleteTeam(int $id, Request $request, Response $response, SessionService $session) {
         if($request->getRequestType() === "GET"){
             $foundTeam = $this->teamRepository->findById($id);
@@ -99,7 +99,7 @@ class TeamsController{
         }
     } 
 
-    #[Route("dashboard/teams/edit/{id}", ["GET", "POST"], true, "ADMIN")]
+    #[Route("dashboard/teams/edit/{id}", ["GET", "POST"], true, ["ADMIN"])]
     public function editTeam(int $id, Request $request, Response $response){
         if($request->getRequestType() === "POST"){
             

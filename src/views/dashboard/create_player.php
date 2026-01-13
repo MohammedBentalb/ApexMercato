@@ -44,6 +44,14 @@
                     <p class="danger-text" data-error="position"></p>
                 </div>
 
+                <?php if(isset($editMode)){ ?>
+                <div class="input-field span-2">
+                    <label for="player-market-value">Market Value ($)</label>
+                    <input class="target-box" type="number" data-error="market-value" name="player-market-value" id="player-market-value" placeholder="5,000,000" step="10000" value="<?= (isset($editMode) && $editMode && $playerMarketValue) ? $playerMarketValue : "" ?>">
+                    <p class="danger-text" data-error="market-value"></p>
+                </div>
+                <?php } ?>
+
                 <div class="divider"></div>
                 <?php if(!isset($editMode)){ ?>
 

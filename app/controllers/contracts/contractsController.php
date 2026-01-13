@@ -23,17 +23,17 @@ class ContractsController{
         echo "hi contract";
     }
 
-    #[Route("dashboard/contracts", ["GET"], true, "ADMIN")]
+    #[Route("dashboard/contracts", ["GET"], true, ["ADMIN"])]
     public function showContracts() {
-        $contracts = array_values($this->contractRepository->findAll());
+        $contracts = array_values($this->contractRepository->findAll() ?? []);
         foreach($contracts as $contract){
-            $roster = $contract->getPlayerId() ? array_values($this->playerRepository->findById($contract->getPlayerId()))[0] : array_values($this->coachRepository->findById($contract->getCoachiD()))[0];
+            $roster = $contract->getPlayerId() ? array_values($this->playerRepository->findById($contract->getPlayerId() ?? []))[0] : array_values($this->coachRepository->findById($contract->getCoachiD() ))[0];
             $contract->setRoster($roster->getName());
         }
         $this->view->render("dashboard/contracts.php", ["contracts" => $contracts]);
     }
 
-    #[Route("dashboard/contracts/edit/{id}", ["GET"], true, "ADMIN")]
+    #[Route("dashboard/contracts/edit/{id}", ["GET", "POST"], true, ["ADMIN", "JOURNALIST"])]
     public function editContract(int $id,  Request $request, Response $response, SessionService $session){
         if($request->getRequestType() === "POST"){ 
             $contract = $this->contractRepository->findById($id);
@@ -87,7 +87,7 @@ class ContractsController{
 
         if($request->getRequestType() === "GET"){ 
         $contract = $this->contractRepository->findById($id);
-         $teams = array_values($this->teamRepository->findAll());
+         $teams = array_values($this->teamRepository->findAll() ?? []);
         if(!$contract){
             $response->header("/");
             exit();

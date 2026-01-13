@@ -22,7 +22,7 @@ class User {
     private string $password;
     #[Preserve]
     #[Required]
-    #[DefaultValue("GEST")]
+    #[DefaultValue("GUEST")]
     private ?string $role = null;
 
     public function setId(int $value){

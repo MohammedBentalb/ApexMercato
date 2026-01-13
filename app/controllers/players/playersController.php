@@ -7,6 +7,7 @@ use Core\Attributes\RouteController;
 use Core\Http\Request;
 use Core\Http\Response;
 use Core\Render\View;
+use Core\Services\AuthentificationService;
 use Core\Services\SessionService;
 use Error;
 use Exception;
@@ -20,7 +21,7 @@ use Repositories\TransactionRepository;
 
 #[RouteController]
 class PlayersController {
-    public function __construct(private PlayerRepository $playerRepository, private View $view, private TransactionRepository $transactionRepository, private TeamRepository $teamRepository, private ContractRepository $contaractRepository) {}
+    public function __construct(private AuthentificationService $authService, private PlayerRepository $playerRepository, private View $view, private TransactionRepository $transactionRepository, private TeamRepository $teamRepository, private ContractRepository $contaractRepository) {}
 
     #[Route("players", ["GET"])]
     public function index() {
@@ -28,7 +29,7 @@ class PlayersController {
         $this->view->render("/main/players.php", ["players" => $players]);
     }
     
-    #[Route("dashboard/players/create", ["GET", "POST"], true, "ADMIN")]
+    #[Route("dashboard/players/create", ["GET", "POST"], true, ["ADMIN"])]
     public function createPlayer(Request $request, Response $response, SessionService $session) {
         if($request->getRequestType() === "POST"){
             try{
@@ -78,7 +79,7 @@ class PlayersController {
             $this->view->render("dashboard/create_player.php", $options);
         }
     }
-    #[Route("dashboard/players/edit/{id}", ["GET", "POST"], true, "ADMIN")]
+    #[Route("dashboard/players/edit/{id}", ["GET", "POST"], true, ["ADMIN"])]
     public function editPlayer(int $id, Request $request, Response $response, SessionService $session) {
         if($request->getRequestType() === "POST"){
             try{              
@@ -146,14 +147,14 @@ class PlayersController {
                 exit();
             } catch( PDOException | Exception | Error $e){
                 $session->setMessage("player_create_error", "Error happend try later");
-                $response->header("/dashboard/players/create");
+                $response->header("/dashboard/players/edit/$id");
                 exit();
             }
         }
         if($request->getRequestType() === "GET"){
             $player = $this->playerRepository->findById($id);
             if(!$player){
-                    $session->setMessage("player_create_error", "player not found");
+                    $session->setMessage("player_edit_error", "player not found");
                     $response->header("/");
                     exit();
             }    
@@ -169,7 +170,6 @@ class PlayersController {
             $options["playerSalary"] = $player->getContracts()->getSalary();
             $options["playerTeamId"] = $player->getContracts()->getTeamId();
             
-            
             $error = $session->getMessage("player_edit_error");
             if($error) $options["error"] = $error;
             
@@ -180,20 +180,21 @@ class PlayersController {
         }
     }
 
-    #[Route("dashboard/players", ["GET"], true, "ADMIN")]
+    #[Route("dashboard/players", ["GET"], true, ["ADMIN", "JOURNALIST"])]
     public function showPlayers() {
-        $players = array_values($this->playerRepository->findAll());
+        $players = array_values($this->playerRepository->findAll() ?? []);
         $nationalities = [];
         foreach($players as $player){
             if(!in_array($player->getNationality(), $nationalities)) $nationalities[] = $player->getNationality();
         }
         $options = [];
+        $options["userRole"] = $this->authService->getUser()->getRole();
         $options['players'] = $players;
         $options['nationalities'] = $nationalities;
         $this->view->render("dashboard/players.php", $options);
     }
 
-    #[Route("dashboard/players/delete/{id}", ["GET", "POST"], true, "ADMIN")]
+    #[Route("dashboard/players/delete/{id}", ["GET", "POST"], true, ["ADMIN"])]
     public function deletePlayer(int $id, Request $request, Response $response, SessionService $session) {
         if($request->getRequestType() === "GET"){
             $foundPlayer = $this->playerRepository->findById($id);

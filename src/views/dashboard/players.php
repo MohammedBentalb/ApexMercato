@@ -88,6 +88,7 @@
                                 <a class="btn-action btn-view" onclick="openModal(<?= $player->getId() ?>)"><img src="/src/public/detail.png" alt=""></a>
                                 <a href="/dashboard/players/edit/<?= $player->getId() ?>" class="btn-action btn-edit"><img src="/src/public/edit.png" alt=""></a>
                                 <a href="/dashboard/players/delete/<?= $player->getId() ?>" class="btn-action btn-delete"><img src="/src/public/delete.png" alt=""></a>
+                                <a href="/dashboard/transfers/create/<?= $player->getId() ?>" class="btn-action btn-view"><img src="/src/public/transfer.png" alt=""></a>
                             </div>
                             </td>
                         </tr>

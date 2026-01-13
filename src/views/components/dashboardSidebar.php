@@ -31,8 +31,8 @@
                 </a>
             </li>
             <li class="nav-item">
-                <a href="/dashboard/transaction" class="nav-link">
-                    <span>Transactions</span>
+                <a href="/dashboard/transfers" class="nav-link">
+                    <span>Transferes</span>
                 </a>
             </li>
         </ul>

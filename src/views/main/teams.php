@@ -19,71 +19,18 @@
             </div>
 
             <div class="teams-grid">
-                <div class="team-card">
-                    <div class="team-image-wrapper">
-                        <img src="/src/public/teams.jpg" alt="Thunder United" class="team-image">
+                <?php foreach($teams as $team) {?>
+                    <div class="team-card">
+                        <div class="team-image-wrapper">
+                            <img src="/src/public/teams.jpg" alt="Thunder United" class="team-image">
+                        </div>
+                        <div class="team-details">
+                            <h3 class="team-name"><?= $team->getName() ?></h3>
+                            <p class="manager-label">Manager</p>
+                            <p class="manager-name"><?= $team->getManager() ?></p>
+                        </div>
                     </div>
-                    <div class="team-details">
-                        <h3 class="team-name">Thunder United</h3>
-                        <p class="manager-label">Manager</p>
-                        <p class="manager-name">James Anderson</p>
-                    </div>
-                </div>
-
-                <div class="team-card">
-                    <div class="team-image-wrapper">
-                        <img src="/src/public/teams.jpg" alt="Phoenix FC" class="team-image">
-                    </div>
-                    <div class="team-details">
-                        <h3 class="team-name">Phoenix FC</h3>
-                        <p class="manager-label">Manager</p>
-                        <p class="manager-name">Maria Garcia</p>
-                    </div>
-                </div>
-
-                <div class="team-card">
-                    <div class="team-image-wrapper">
-                        <img src="/src/public/teams.jpg" alt="Stellar Hawks" class="team-image">
-                    </div>
-                    <div class="team-details">
-                        <h3 class="team-name">Stellar Hawks</h3>
-                        <p class="manager-label">Manager</p>
-                        <p class="manager-name">David Chen</p>
-                    </div>
-                </div>
-
-                <div class="team-card">
-                    <div class="team-image-wrapper">
-                        <img src="/src/public/teams.jpg" alt="Velocity Rangers" class="team-image">
-                    </div>
-                    <div class="team-details">
-                        <h3 class="team-name">Velocity Rangers</h3>
-                        <p class="manager-label">Manager</p>
-                        <p class="manager-name">Sarah Williams</p>
-                    </div>
-                </div>
-
-                <div class="team-card">
-                    <div class="team-image-wrapper">
-                        <img src="/src/public/teams.jpg" alt="Titans SC" class="team-image">
-                    </div>
-                    <div class="team-details">
-                        <h3 class="team-name">Titans SC</h3>
-                        <p class="manager-label">Manager</p>
-                        <p class="manager-name">Roberto Martinez</p>
-                    </div>
-                </div>
-
-                <div class="team-card">
-                    <div class="team-image-wrapper">
-                        <img src="/src/public/teams.jpg" alt="Storm Strikers" class="team-image">
-                    </div>
-                    <div class="team-details">
-                        <h3 class="team-name">Storm Strikers</h3>
-                        <p class="manager-label">Manager</p>
-                        <p class="manager-name">Emma Thompson</p>
-                    </div>
-                </div>
+                <?php }?>
             </div>
         </div>
     </section>

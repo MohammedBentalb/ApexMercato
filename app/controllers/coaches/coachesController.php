@@ -21,7 +21,13 @@ class CoachesController {
 
     public function __construct(private CoacheRepository $coachRepository, private TeamRepository $teamRepository, private View $view, private TransactionRepository $transactionRepository) {}
 
-    #[Route("dashboard/coaches/create", ["GET"], true, "ADMIN")]
+    #[Route("coaches", ["GET"],)]
+    public function index(){
+        $coaches = array_values($this->coachRepository->findAll() ?? []);
+        $this->view->render("main/coaches.php", ["coaches" => $coaches]);
+    }
+
+    #[Route("dashboard/coaches/create", ["GET", "POST"], true, ["ADMIN"])]
     public function createCoach(Request $request, Response $response ,SessionService $session) {
         if($request->getRequestType() === "POST"){
             try{
@@ -78,7 +84,7 @@ class CoachesController {
             $this->view->render("dashboard/create_coach.php", $options);
         }
     }
-    #[Route("dashboard/coaches/edit/{id}", ["GET"], true, "ADMIN")]
+    #[Route("dashboard/coaches/edit/{id}", ["GET", "POST"], true, ["ADMIN"])]
     public function editCoach(int $id, Request $request, Response $response ,SessionService $session) {
         if($request->getRequestType() === "POST"){
             try{
@@ -150,7 +156,7 @@ class CoachesController {
         }
     }
     
-    #[Route("dashboard/coaches/delete/{id}", ["GET"], true, "ADMIN")]
+    #[Route("dashboard/coaches/delete/{id}", ["GET", "POST"], true, ["ADMIN"])]
     public function deleteCoach(int $id, Request $request, Response $response, SessionService $session) {
         if($request->getRequestType() === "GET"){
             $foundCoach = $this->coachRepository->findById($id);
@@ -167,9 +173,9 @@ class CoachesController {
         }
     }
 
-    #[Route("dashboard/coaches", ["GET"], true, "ADMIN")]
+    #[Route("dashboard/coaches", ["GET"], true, ["ADMIN", "JOURNALIST"])]
     public function showCoaches() {
-        $coaches = array_values($this->coachRepository->findAll());
+        $coaches = array_values($this->coachRepository->findAll() ?? []);
         $nationalities = [];
         foreach($coaches as $coach){
             if(!in_array($coach->getNationality(), $nationalities)) $nationalities[] = $coach->getNationality();

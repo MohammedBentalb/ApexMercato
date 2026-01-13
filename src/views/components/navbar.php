@@ -3,7 +3,7 @@
     <ul  class="navigation-links flex-row gap-1 justify-center align-center">
         <li><a class="color-transition" href="/dashboard">dashboard</a></li>
         <li><a class="color-transition" href="/players">players</a></li>
-        <li><a class="color-transition" href="coashes">coashes</a></li>
+        <li><a class="color-transition" href="coaches">coaches</a></li>
         <li><a class="color-transition" href="/teams">teams</a></li>
     </ul>
     <?php if(!$authenticated){ ?>
@@ -11,16 +11,16 @@
         <a class="login color-transition border-transition background-transition" href="/auth/login">sign in</a>
         <a class="register color-transition border-transition background-transition" href="/auth/register">sign up</a>
     </div>
-    <?php } else { ?>
-        <div class="nav-user-avatar">
-            <p>M</p>
-        </div>
-    <?php }?>
     <div class="burger">
         <div></div>
         <div></div>
         <div></div>
     </div>
+    <?php } else { ?>
+        <a href="/auth/logout" class="nav-user-avatar desktop">
+            <p>M</p>
+        </a>
+    <?php }?>
 </div>
 
 <div class="mobile-nav">
@@ -30,7 +30,7 @@
     <ul  class="navigation-links-mobile flex-row gap-1 justify-center align-center">
         <li><a class="color-transition" href="/dashboard">dashboard</a></li>
         <li><a class="color-transition" href="/players">players</a></li>
-        <li><a class="color-transition" href="coashes">coashes</a></li>
+        <li><a class="color-transition" href="coaches">coaches</a></li>
         <li><a class="color-transition" href="/teams">teams</a></li>
     </ul>
          <div class="auth-links-mobile">
